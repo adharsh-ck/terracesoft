@@ -157,9 +157,40 @@ footer{padding:45px 0;background:#07050e;border-top:1px solid var(--border)}
 #toTop.show{opacity:1;pointer-events:auto;transform:none}
 #toTop:hover{border-color:var(--purple);box-shadow:0 0 22px rgba(146,92,255,.5)}
 
+.support-launcher{position:fixed;right:24px;bottom:82px;z-index:110;display:flex;align-items:center;gap:10px;padding:12px 17px;border:1px solid rgba(198,174,255,.45);border-radius:999px;background:linear-gradient(110deg,#824be7,#5b68de);color:#fff;font-size:13px;font-weight:700;box-shadow:0 8px 28px rgba(80,48,150,.42);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.support-launcher:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(80,48,150,.55)}
+.support-launcher:focus-visible,.support-close:focus-visible,.support-language button:focus-visible,.support-suggestions button:focus-visible,.support-form button:focus-visible,.support-form input:focus-visible{outline:2px solid #d5c2ff;outline-offset:3px}
+.support-launcher-icon{font-size:18px;line-height:1}
+.support-panel{position:fixed;right:24px;bottom:142px;z-index:111;width:min(390px,calc(100vw - 32px));height:min(590px,calc(100dvh - 175px));min-height:390px;display:none;flex-direction:column;overflow:hidden;border:1px solid rgba(183,153,255,.28);border-radius:18px;background:#100e1d;box-shadow:0 22px 75px rgba(0,0,0,.62),0 0 35px rgba(119,78,207,.18)}
+.support-panel.open{display:flex;animation:supportEnter .2s ease-out}
+@keyframes supportEnter{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.support-header{display:flex;align-items:center;gap:12px;padding:16px 17px;background:linear-gradient(115deg,#21183a,#15142a);border-bottom:1px solid var(--border)}
+.support-brand-mark{width:39px;height:39px;flex:none;display:grid;place-items:center;border:1px solid rgba(196,166,255,.35);border-radius:12px;background:linear-gradient(140deg,#7952c7,#3e55a7);font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700}
+.support-heading{flex:1;min-width:0}.support-heading strong{display:block;font-family:'Space Grotesk',sans-serif;font-size:14px}.support-heading span{display:block;margin-top:3px;color:#aca5bd;font-size:11px}
+.support-language{display:flex;align-items:center;gap:3px;padding:3px;border:1px solid rgba(255,255,255,.1);border-radius:999px;background:rgba(4,3,11,.4)}
+.support-language button{border:0;border-radius:999px;padding:5px 7px;background:transparent;color:#aaa4b9;font-size:10px;cursor:pointer}
+.support-language button[aria-pressed="true"]{background:rgba(157,117,255,.28);color:white}
+.support-close{width:30px;height:30px;flex:none;border:0;border-radius:8px;background:transparent;color:#c4bfd0;font-size:20px;cursor:pointer}
+.support-close:hover{background:rgba(255,255,255,.08);color:white}
+.support-messages{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:18px 15px 12px;scroll-behavior:smooth}
+.support-message{max-width:90%;padding:11px 13px;border:1px solid rgba(255,255,255,.08);border-radius:13px 13px 13px 4px;background:#1a1728;color:#eae6f2;font-size:12px;line-height:1.65;white-space:pre-line;overflow-wrap:anywhere}
+.support-message.user{align-self:flex-end;border-color:rgba(160,123,255,.24);border-radius:13px 13px 4px 13px;background:linear-gradient(125deg,rgba(117,73,202,.34),rgba(69,83,166,.34));color:#fff}
+.support-message a{display:inline-block;margin-top:7px;color:#c4aaff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.support-suggestions{display:flex;flex-wrap:wrap;gap:7px;padding:0 15px 12px}
+.support-suggestions button{border:1px solid rgba(170,139,255,.28);border-radius:999px;padding:7px 10px;background:rgba(132,91,224,.08);color:#d4c8f2;font-size:10px;cursor:pointer;transition:background .2s,border-color .2s}
+.support-suggestions button:hover{border-color:rgba(184,155,255,.6);background:rgba(132,91,224,.2)}
+.support-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--border);background:rgba(7,6,14,.62)}
+.support-form input{flex:1;min-width:0;border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:11px 12px;background:#0b0914;color:#fff;font-size:12px}
+.support-form input::placeholder{color:#8f899d}
+.support-form button{width:40px;flex:none;border:0;border-radius:9px;background:linear-gradient(125deg,#824be7,#5b75ff);color:#fff;font-size:16px;cursor:pointer}
+.support-form button:hover{filter:brightness(1.13)}
+.support-footnote{padding:0 14px 10px;background:rgba(7,6,14,.62);color:#817a91;text-align:center;font-size:9px}
+.support-footnote a{color:#bba2ff;text-decoration:underline;text-underline-offset:2px}
+
 @media(max-width:850px){.nav-links{gap:20px}.hero-grid{grid-template-columns:1fr}.hero{padding-top:150px}.hero-visual{height:450px}.orbit-one{width:390px;height:390px}.orbit-two{width:310px;height:310px}.orbit-three{width:225px;height:225px}.about-grid{grid-template-columns:1fr;gap:40px}.product-grid{grid-template-columns:repeat(2,1fr)}.contact-layout{grid-template-columns:1fr}}
 @media(max-width:650px){.nav{height:70px}.menu-btn{display:block}.nav-links{display:none;position:absolute;top:70px;left:0;width:100%;padding:25px 5%;background:#100d1b;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--border)}.nav-links.active{display:flex}.hero{min-height:auto;padding-top:150px;padding-bottom:50px}.hero h1{letter-spacing:-2.5px}.hero-visual{height:390px;margin-top:20px}.orbit-one{width:330px;height:330px}.orbit-two{width:260px;height:260px}.orbit-three{width:190px;height:190px}.core{width:140px;height:140px}.core strong{font-size:21px}.float-card{padding:11px}.card-one,.card-three{right:-3px}.card-two{left:-3px}section:not(.hero){padding:80px 0}.product-grid,.values-grid,.roadmap{grid-template-columns:1fr}.roadmap:before{display:none}.step{padding-top:40px}.product-card{padding:28px}.footer-content{flex-direction:column;align-items:flex-start}.cursor-ripple,.cursor-glow{display:none}}
 @media(max-width:370px){.orbit-one{width:285px;height:285px}.orbit-two{width:225px;height:225px}.orbit-three{width:170px;height:170px}.float-card{padding:8px}}
+@media(max-width:500px){.support-launcher{right:16px;bottom:76px;padding:12px 14px}.support-panel{right:8px;bottom:76px;width:calc(100vw - 16px);height:min(620px,calc(100dvh - 90px));min-height:340px}.support-header{gap:8px;padding:13px 11px}.support-language button{padding:5px 6px}.support-brand-mark{width:35px;height:35px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -251,6 +282,14 @@ footer{padding:45px 0;background:#07050e;border-top:1px solid var(--border)}
 </form></div></div></section>
 </main>
 <button id="toTop" aria-label="Back to top">↑</button>
+<button class="support-launcher" id="supportLauncher" type="button" aria-label="Open Terracesoft support chat" aria-expanded="false" aria-controls="supportPanel"><span class="support-launcher-icon" aria-hidden="true">✦</span><span id="supportLauncherText">Ask Terracesoft</span></button>
+<section class="support-panel" id="supportPanel" role="dialog" aria-modal="false" aria-labelledby="supportTitle" aria-hidden="true">
+<div class="support-header"><div class="support-brand-mark" aria-hidden="true">T/S</div><div class="support-heading"><strong id="supportTitle">Terracesoft Assistant</strong><span id="supportSubtitle">Here to help you explore</span></div><div class="support-language" role="group" aria-label="Chat language"><button type="button" data-language="en" aria-pressed="true">EN</button><button type="button" data-language="ml" aria-pressed="false">മലയാളം</button></div><button class="support-close" id="supportClose" type="button" aria-label="Close chat">×</button></div>
+<div class="support-messages" id="supportMessages" role="log" aria-live="polite" aria-relevant="additions text"></div>
+<div class="support-suggestions" id="supportSuggestions"></div>
+<form class="support-form" id="supportForm"><input id="supportInput" type="text" autocomplete="off" maxlength="500" aria-label="Ask a question" placeholder="Ask about Terracesoft..." required><button type="submit" aria-label="Send message">↑</button></form>
+<div class="support-footnote" id="supportFootnote">For business enquiries, <a href="mailto:officialterracesoft@gmail.com">email us</a>.</div>
+</section>
 <footer><div class="container footer-content"><div><a href="#home" class="logo">TERRA<span>CESOFT.</span></a><p>© 2026 Terracesoft. All rights reserved.</p></div><div class="footer-tagline"><a href="#contact">CONTACT</a> &nbsp;·&nbsp; RISE. DREAM. BUILD.</div></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
@@ -258,6 +297,186 @@ const EMAILJS_PUBLIC_KEY = "FTK0T2aOEIT2W0Sua";
 const EMAILJS_SERVICE_ID = "service_2omqpi8";
 const EMAILJS_TEMPLATE_ID = "template_dh55aa7";
 if (window.emailjs) { emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY }); }
+
+// Terracesoft support assistant
+const supportLauncher = document.getElementById("supportLauncher");
+const supportLauncherText = document.getElementById("supportLauncherText");
+const supportPanel = document.getElementById("supportPanel");
+const supportClose = document.getElementById("supportClose");
+const supportMessages = document.getElementById("supportMessages");
+const supportSuggestions = document.getElementById("supportSuggestions");
+const supportForm = document.getElementById("supportForm");
+const supportInput = document.getElementById("supportInput");
+const supportTitle = document.getElementById("supportTitle");
+const supportSubtitle = document.getElementById("supportSubtitle");
+const supportFootnote = document.getElementById("supportFootnote");
+let supportLanguage = "en";
+let supportGreeted = false;
+
+const supportCopy = {
+  en: {
+    launcher: "Ask Terracesoft",
+    subtitle: "Here to help you explore",
+    placeholder: "Ask about Terracesoft...",
+    inputLabel: "Ask a question",
+    close: "Close chat",
+    greeting: "Hi! I’m the Terracesoft Assistant. Ask me about Terracesoft, our products, or how to get in touch.",
+    suggestions: ["About Terracesoft", "Our products", "Business enquiry"],
+    about: "Terracesoft is an independent technology and software product brand focused on creating its own digital products, software applications, and interactive experiences. The company aims to turn ideas into meaningful technology-driven products. The website identifies Adharsh CK as Founder & CEO.",
+    story: "The name “Terracesoft” is inspired by a terrace as a place to step away from pressure, look at the open sky, find hope, and decide to build something of your own. The site describes its values as thinking differently, creating with purpose, and continuing to evolve.",
+    products: "The website lists three products, all marked “In development”:\n• GPS Speed Meter — a GPS-powered mobile app designed to track speed, measure distance, and provide real-time driving information.\n• Techdesk — a digital workspace concept to organize IT support activities, manage tickets, and simplify technical workflows.\n• Number Fusion — a number-merging puzzle game with swipe-based gameplay, colorful visuals, and strategic number combinations.",
+    gps: "GPS Speed Meter is described as a GPS-powered mobile application designed to track speed, measure distance, and provide real-time driving information. Its current status on the website is “In development.”",
+    techdesk: "Techdesk is described as a digital workspace concept for organizing IT support activities, managing tickets, and simplifying technical workflows. Its current status on the website is “In development.”",
+    fusion: "Number Fusion is described as a number-merging puzzle game with swipe-based gameplay, colorful visuals, and strategic number combinations. Its current status on the website is “In development.”",
+    services: "Terracesoft describes its focus as creating its own digital products, software applications, and interactive experiences. The website doesn’t list separate client or consulting services. For a business enquiry, please contact the team directly.",
+    contact: "For business enquiries, product questions, or feedback, email the official Terracesoft contact: officialterracesoft@gmail.com.",
+    unavailable: "I can only confirm information published on this website, and I don’t see that detail here. I don’t want to guess. For more information, please contact officialterracesoft@gmail.com.",
+    pricing: "The website doesn’t publish product prices or availability details, so I can’t confirm those. Please contact officialterracesoft@gmail.com for an update.",
+    help: "I can help with an overview of Terracesoft, our story, the products listed on this site, or business enquiries. What would you like to know?",
+    suggestions: ["About Terracesoft", "Our products", "Business enquiry"],
+    footer: "For business enquiries, "
+  },
+  ml: {
+    launcher: "Terracesoft-നോട് ചോദിക്കൂ",
+    subtitle: "വിവരങ്ങൾ കണ്ടെത്താൻ സഹായിക്കാം",
+    placeholder: "Terracesoft-നെക്കുറിച്ച് ചോദിക്കൂ...",
+    inputLabel: "ഒരു ചോദ്യം ചോദിക്കൂ",
+    close: "ചാറ്റ് അടയ്ക്കുക",
+    greeting: "നമസ്കാരം! ഞാൻ Terracesoft Assistant ആണ്. Terracesoft, ഞങ്ങളുടെ ഉൽപ്പന്നങ്ങൾ, അല്ലെങ്കിൽ ബന്ധപ്പെടാനുള്ള വിവരങ്ങൾ ചോദിക്കൂ.",
+    suggestions: ["Terracesoft എന്താണ്?", "ഉൽപ്പന്നങ്ങൾ", "ബിസിനസ് അന്വേഷണം"],
+    about: "Terracesoft ഒരു സ്വതന്ത്ര സാങ്കേതികവിദ്യയും സോഫ്റ്റ്‌വെയർ ഉൽപ്പന്ന ബ്രാൻഡുമാണ്. സ്വന്തം ഡിജിറ്റൽ ഉൽപ്പന്നങ്ങൾ, സോഫ്റ്റ്‌വെയർ ആപ്ലിക്കേഷനുകൾ, ഇന്ററാക്ടീവ് അനുഭവങ്ങൾ എന്നിവ സൃഷ്ടിക്കുന്നതിലാണ് ശ്രദ്ധ. ആശയങ്ങളെ പ്രയോജനകരമായ സാങ്കേതിക ഉൽപ്പന്നങ്ങളാക്കി മാറ്റുകയാണ് ലക്ഷ്യം. വെബ്സൈറ്റിൽ Adharsh CK-യെ Founder & CEO ആയി പരിചയപ്പെടുത്തുന്നു.",
+    story: "സമ്മർദ്ദങ്ങളിൽ നിന്ന് മാറി തുറന്ന ആകാശത്തേക്ക് നോക്കി പ്രതീക്ഷ കണ്ടെത്തി സ്വന്തമായി എന്തെങ്കിലും നിർമ്മിക്കാൻ തീരുമാനിക്കുന്ന ഇടം എന്ന നിലയിലാണ് “Terracesoft” എന്ന പേരിന് പ്രചോദനം. വ്യത്യസ്തമായി ചിന്തിക്കുക, ലക്ഷ്യബോധത്തോടെ സൃഷ്ടിക്കുക, തുടർച്ചയായി വളരുക എന്നിവയാണ് വെബ്സൈറ്റിൽ പറയുന്ന മൂല്യങ്ങൾ.",
+    products: "വെബ്സൈറ്റിൽ മൂന്ന് ഉൽപ്പന്നങ്ങളുണ്ട്; എല്ലാം “വികസന ഘട്ടത്തിലാണ്” എന്ന് അടയാളപ്പെടുത്തിയിരിക്കുന്നു:\n• GPS Speed Meter — വേഗത ട്രാക്ക് ചെയ്യാനും ദൂരം അളക്കാനും ഡ്രൈവിംഗ് വിവരങ്ങൾ നൽകാനും രൂപകൽപ്പന ചെയ്ത GPS മൊബൈൽ ആപ്പ്.\n• Techdesk — IT പിന്തുണാ പ്രവർത്തനങ്ങൾ ക്രമീകരിക്കാനും ടിക്കറ്റുകൾ കൈകാര്യം ചെയ്യാനും സാങ്കേതിക പ്രവാഹങ്ങൾ ലളിതമാക്കാനുമുള്ള ഡിജിറ്റൽ വർക്ക്‌സ്‌പേസ് ആശയം.\n• Number Fusion — സ്വൈപ്പ് ഗെയിംപ്ലേയും നമ്പർ സംയോജനവും ഉള്ള പസിൽ ഗെയിം.",
+    gps: "GPS Speed Meter വേഗത ട്രാക്ക് ചെയ്യാനും ദൂരം അളക്കാനും ഡ്രൈവിംഗ് വിവരങ്ങൾ നൽകാനും രൂപകൽപ്പന ചെയ്ത GPS മൊബൈൽ ആപ്പാണ്. വെബ്സൈറ്റിൽ ഇതിന്റെ നിലവിലെ നില “വികസന ഘട്ടത്തിൽ” എന്നാണ്.",
+    techdesk: "Techdesk IT പിന്തുണാ പ്രവർത്തനങ്ങൾ ക്രമീകരിക്കാനും ടിക്കറ്റുകൾ കൈകാര്യം ചെയ്യാനും സാങ്കേതിക പ്രവാഹങ്ങൾ ലളിതമാക്കാനുമുള്ള ഡിജിറ്റൽ വർക്ക്‌സ്‌പേസ് ആശയമാണ്. വെബ്സൈറ്റിൽ ഇതിന്റെ നിലവിലെ നില “വികസന ഘട്ടത്തിൽ” എന്നാണ്.",
+    fusion: "Number Fusion സ്വൈപ്പ് ഗെയിംപ്ലേയും നിറമുള്ള ദൃശ്യങ്ങളും തന്ത്രപരമായ നമ്പർ സംയോജനവുമുള്ള പസിൽ ഗെയിമാണ്. വെബ്സൈറ്റിൽ ഇതിന്റെ നിലവിലെ നില “വികസന ഘട്ടത്തിൽ” എന്നാണ്.",
+    services: "സ്വന്തം ഡിജിറ്റൽ ഉൽപ്പന്നങ്ങൾ, സോഫ്റ്റ്‌വെയർ ആപ്ലിക്കേഷനുകൾ, ഇന്ററാക്ടീവ് അനുഭവങ്ങൾ എന്നിവ സൃഷ്ടിക്കുന്നതിലാണ് Terracesoft ശ്രദ്ധ കേന്ദ്രീകരിക്കുന്നത്. ക്ലയന്റ് സേവനങ്ങളോ കൺസൾട്ടിംഗ് സേവനങ്ങളോ വെബ്സൈറ്റിൽ പ്രത്യേകം നൽകിയിട്ടില്ല. ബിസിനസ് അന്വേഷണത്തിന് നേരിട്ട് ബന്ധപ്പെടുക.",
+    contact: "ബിസിനസ് അന്വേഷണം, ഉൽപ്പന്ന ചോദ്യങ്ങൾ, അഭിപ്രായങ്ങൾ എന്നിവയ്ക്ക് Terracesoft-ന്റെ ഔദ്യോഗിക ഇമെയിലിൽ ബന്ധപ്പെടുക: officialterracesoft@gmail.com.",
+    unavailable: "ഈ വെബ്സൈറ്റിൽ പ്രസിദ്ധീകരിച്ച വിവരങ്ങൾ മാത്രമേ എനിക്ക് ഉറപ്പിച്ച് പറയാനാകൂ; ആ വിവരം ഇവിടെ കാണുന്നില്ല. ഊഹിച്ച് പറയാൻ ഞാൻ ആഗ്രഹിക്കുന്നില്ല. കൂടുതൽ വിവരങ്ങൾക്ക് officialterracesoft@gmail.com-ൽ ബന്ധപ്പെടുക.",
+    pricing: "ഉൽപ്പന്നങ്ങളുടെ വിലയോ ലഭ്യതയോ വെബ്സൈറ്റിൽ നൽകിയിട്ടില്ല, അതിനാൽ അത് സ്ഥിരീകരിക്കാനാകില്ല. പുതിയ വിവരങ്ങൾക്ക് officialterracesoft@gmail.com-ൽ ബന്ധപ്പെടുക.",
+    help: "Terracesoft-നെക്കുറിച്ചുള്ള വിവരങ്ങൾ, ഞങ്ങളുടെ കഥ, വെബ്സൈറ്റിലെ ഉൽപ്പന്നങ്ങൾ, അല്ലെങ്കിൽ ബിസിനസ് അന്വേഷണങ്ങൾ എന്നിവയിൽ സഹായിക്കാം. എന്താണ് അറിയേണ്ടത്?",
+    suggestions: ["Terracesoft എന്താണ്?", "ഉൽപ്പന്നങ്ങൾ", "ബിസിനസ് അന്വേഷണം"],
+    footer: "ബിസിനസ് അന്വേഷണങ്ങൾക്ക് "
+  }
+};
+
+function supportLink(label, href, external = false) {
+  const link = document.createElement("a");
+  link.textContent = label;
+  link.href = href;
+  if (external) {
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  }
+  return link;
+}
+
+function appendSupportMessage(text, isUser = false, linkDetails = null) {
+  const message = document.createElement("div");
+  message.className = "support-message" + (isUser ? " user" : "");
+  message.textContent = text;
+  if (linkDetails) {
+    message.appendChild(document.createElement("br"));
+    message.appendChild(supportLink(linkDetails.label, linkDetails.href, linkDetails.external));
+  }
+  supportMessages.appendChild(message);
+  supportMessages.scrollTop = supportMessages.scrollHeight;
+}
+
+function updateSupportLanguage(language) {
+  supportLanguage = language;
+  const copy = supportCopy[language];
+  supportLauncherText.textContent = copy.launcher;
+  document.querySelectorAll(".support-language button").forEach(button => {
+    button.setAttribute("aria-pressed", String(button.dataset.language === language));
+  });
+  supportSubtitle.textContent = copy.subtitle;
+  supportInput.placeholder = copy.placeholder;
+  supportInput.setAttribute("aria-label", copy.inputLabel);
+  supportClose.setAttribute("aria-label", copy.close);
+  supportFootnote.replaceChildren(document.createTextNode(copy.footer), supportLink("officialterracesoft@gmail.com", "mailto:officialterracesoft@gmail.com"));
+  supportSuggestions.replaceChildren(...copy.suggestions.map((suggestion, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = suggestion;
+    button.addEventListener("click", () => submitSupportQuestion(suggestion));
+    return button;
+  }));
+  if (!supportGreeted) {
+    appendSupportMessage(copy.greeting);
+    supportGreeted = true;
+  }
+}
+
+function getSupportAnswer(question, language) {
+  const text = question.toLocaleLowerCase();
+  const copy = supportCopy[language];
+  const contains = (...terms) => terms.some(term => text.includes(term));
+  if (contains("price", "pricing", "cost", "available", "release", "launch", "launched", "when is it", "download", "വില", "ലഭ്യത", "എപ്പോൾ", "ഡൗൺലോഡ്")) {
+    return { text: copy.pricing, link: { label: language === "ml" ? "ബന്ധപ്പെടുക" : "Contact Terracesoft", href: "#contact" } };
+  }
+  if (contains("contact", "email", "enquir", "business", "feedback", "reach", "ബന്ധപ്പെട", "ഇമെയിൽ", "ബിസിനസ്", "അന്വേഷ")) {
+    return { text: copy.contact, link: { label: "officialterracesoft@gmail.com", href: "mailto:officialterracesoft@gmail.com" } };
+  }
+  if (contains("service", "services", "consult", "client", "custom", "സേവനം", "സേവനങ്ങൾ", "കൺസൾട്ടിംഗ്")) {
+    return { text: copy.services, link: { label: language === "ml" ? "ബിസിനസ് അന്വേഷണത്തിന് ബന്ധപ്പെടുക" : "Contact for business enquiries", href: "#contact" } };
+  }
+  if (contains("gps", "speed meter", "സ്പീഡ്", "ജിപിഎസ്")) {
+    return { text: copy.gps, link: { label: language === "ml" ? "ഉൽപ്പന്നങ്ങൾ കാണുക" : "Explore products", href: "#products" } };
+  }
+  if (contains("techdesk", "tech desk", "ടെക്ഡെസ്ക്")) {
+    return { text: copy.techdesk, link: { label: language === "ml" ? "ഉൽപ്പന്നങ്ങൾ കാണുക" : "Explore products", href: "#products" } };
+  }
+  if (contains("number fusion", "fusion", "നമ്പർ ഫ്യൂഷൻ")) {
+    return { text: copy.fusion, link: { label: language === "ml" ? "ഉൽപ്പന്നങ്ങൾ കാണുക" : "Explore products", href: "#products" } };
+  }
+  if (contains("product", "products", "app", "application", "game", "ഉൽപ്പന്ന", "ആപ്പ്", "ഗെയിം")) {
+    return { text: copy.products, link: { label: language === "ml" ? "ഉൽപ്പന്നങ്ങൾ കാണുക" : "Explore products", href: "#products" } };
+  }
+  if (contains("story", "name", "terrace", "ചരിത്രം", "പേര്", "കഥ")) {
+    return { text: copy.story, link: { label: language === "ml" ? "ഞങ്ങളുടെ കഥ വായിക്കുക" : "Read our story", href: "#story" } };
+  }
+  if (contains("terracesoft", "company", "about", "purpose", "who", "എന്താണ്", "കമ്പനി", "ലക്ഷ്യം")) {
+    return { text: copy.about, link: { label: language === "ml" ? "Terracesoft-നെക്കുറിച്ച്" : "About Terracesoft", href: "#about" } };
+  }
+  if (contains("help", "what can", "സഹായം", "എന്തൊക്കെ")) return { text: copy.help };
+  return { text: copy.unavailable, link: { label: language === "ml" ? "ഇമെയിൽ അയയ്ക്കുക" : "Email Terracesoft", href: "mailto:officialterracesoft@gmail.com" } };
+}
+
+function submitSupportQuestion(question) {
+  const value = question.trim();
+  if (!value) return;
+  const detectedLanguage = /[\u0D00-\u0D7F]/.test(value) ? "ml" : supportLanguage;
+  if (detectedLanguage !== supportLanguage) updateSupportLanguage(detectedLanguage);
+  appendSupportMessage(value, true);
+  const answer = getSupportAnswer(value, detectedLanguage);
+  appendSupportMessage(answer.text, false, answer.link);
+  supportInput.value = "";
+  supportInput.focus();
+}
+
+supportLauncher.addEventListener("click", () => {
+  const opened = !supportPanel.classList.contains("open");
+  supportPanel.classList.toggle("open", opened);
+  supportPanel.setAttribute("aria-hidden", String(!opened));
+  supportLauncher.setAttribute("aria-expanded", String(opened));
+  if (opened) supportInput.focus();
+});
+supportClose.addEventListener("click", () => {
+  supportPanel.classList.remove("open");
+  supportPanel.setAttribute("aria-hidden", "true");
+  supportLauncher.setAttribute("aria-expanded", "false");
+  supportLauncher.focus();
+});
+document.querySelectorAll(".support-language button").forEach(button => button.addEventListener("click", () => {
+  updateSupportLanguage(button.dataset.language);
+  supportInput.focus();
+}));
+supportForm.addEventListener("submit", event => {
+  event.preventDefault();
+  submitSupportQuestion(supportInput.value);
+});
+updateSupportLanguage("en");
 
 // Mobile navigation
 const menuBtn = document.getElementById("menuBtn");
